@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/textbook
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - API_KEY=your_api_key_here
+      - OPENAI_API_KEY=your_openai_key_here
+      - BETTER_AUTH_SECRET=your_auth_secret_here
+    depends_on:
+      - db
+      - qdrant
+    volumes:
+      - ./backend:/app
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=textbook
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  postgres_data:
+  qdrant_data:

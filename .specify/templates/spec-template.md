@@ -1,8 +1,8 @@
 # Feature Specification: [FEATURE NAME]
 
-**Feature Branch**: `[###-feature-name]`  
-**Created**: [DATE]  
-**Status**: Draft  
+**Feature Branch**: `[###-feature-name]`
+**Created**: [DATE]
+**Status**: Draft
 **Input**: User description: "$ARGUMENTS"
 
 ## User Scenarios & Testing *(mandatory)*
@@ -11,7 +11,7 @@
   IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
   Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
   you should still have a viable MVP (Minimum Viable Product) that delivers value.
-  
+
   Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
   Think of each story as a standalone slice of functionality that can be:
   - Developed independently
@@ -85,7 +85,7 @@
 ### Functional Requirements
 
 - **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
+- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
@@ -113,3 +113,20 @@
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
 - **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+
+## Constitution Compliance *(mandatory)*
+
+### Core Principles Alignment
+
+- **Technical Accuracy**: [How this feature ensures robotics/AI concepts are verified through official documentation]
+- **Educational Clarity**: [How this feature makes content accessible to students with basic AI knowledge]
+- **Hands-on Practicality**: [How this feature connects concepts to ROS 2, Gazebo, NVIDIA Isaac implementations]
+- **Progressive Complexity**: [How this feature follows structured path from beginner to advanced]
+
+### Mandatory Requirements
+
+- **Technical Standards**: [How the feature implements verification against official documentation and IEEE citations]
+- **Technology Stack**: [How the feature uses Docusaurus, Claude Code, Spec-Kit Plus, etc.]
+- **Constraints**: [How the feature adheres to 200-300 page length, 13 chapters, etc.]
+- **Success Criteria**: [How the feature ensures copy-paste executable code and clear progression]
+- **Educational Outcomes**: [How the feature supports student learning of Physical AI principles, ROS 2, etc.]

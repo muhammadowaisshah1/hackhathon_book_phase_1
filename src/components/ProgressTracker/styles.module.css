@@ -1,0 +1,102 @@
+.progressTracker {
+  background: var(--ifm-color-emphasis-100);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.progressTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--ifm-color-emphasis-900);
+  text-align: center;
+}
+
+.progressBarContainer {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.progressBar {
+  flex: 1;
+  height: 12px;
+  background-color: var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-right: 1rem;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #00d9ff, #7c3aed);
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.progressText {
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  min-width: 60px;
+}
+
+.chaptersList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chapterItem {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: var(--ifm-global-radius);
+  transition: background-color 0.2s ease;
+}
+
+.chapterItem:hover {
+  background-color: var(--ifm-color-emphasis-200);
+}
+
+.chapterStatus {
+  margin-right: 0.75rem;
+  font-size: 1.1rem;
+  min-width: 20px;
+  text-align: center;
+}
+
+.completedIcon {
+  color: #10b981;
+  font-weight: bold;
+}
+
+.pendingIcon {
+  color: #9ca3af;
+}
+
+.chapterTitle {
+  color: var(--ifm-color-emphasis-700);
+  transition: color 0.2s ease;
+}
+
+.chapterTitle.completed {
+  color: #10b981;
+  text-decoration: line-through;
+}
+
+@media (max-width: 768px) {
+  .progressTracker {
+    margin: 0 1rem 2rem;
+  }
+
+  .progressBarContainer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .progressBar {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+  }
+}

@@ -1,0 +1,295 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  /* Dark theme base */
+  --ifm-color-primary: #00d9ff; /* Cyan accent */
+  --ifm-color-primary-dark: #00c0e0;
+  --ifm-color-primary-darker: #00a7c2;
+  --ifm-color-primary-darkest: #008ea5;
+  --ifm-color-primary-light: #1addff;
+  --ifm-color-primary-lighter: #34e1ff;
+  --ifm-color-primary-lightest: #4ee5ff;
+
+  /* Secondary purple accent */
+  --ifm-color-secondary: #7c3aed;
+  --ifm-color-secondary-dark: #6d2bd0;
+  --ifm-color-secondary-darker: #5e25b8;
+  --ifm-color-secondary-darkest: #4f1e9b;
+  --ifm-color-secondary-light: #8b5cf6;
+  --ifm-color-secondary-lighter: #a57df0;
+  --ifm-color-secondary-lightest: #c0a0ea;
+
+  /* Success and warning colors */
+  --ifm-color-success: #10b981; /* Green */
+  --ifm-color-warning: #f59e0b; /* Amber */
+
+  /* Dark theme background colors */
+  --ifm-color-background: #0a0e27; /* Primary dark background */
+  --ifm-color-background-secondary: #141b2d; /* Secondary dark background */
+  --ifm-color-card-background: rgba(255, 255, 255, 0.05); /* Card background */
+
+  /* Typography */
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  /* Spacing and sizing tokens */
+  --ifm-spacing-horizontal: 1.5rem;
+  --ifm-spacing-vertical: 1.5rem;
+
+  /* Border radius for modern look */
+  --ifm-global-radius: 8px;
+  --ifm-code-border-radius: 6px;
+
+  /* Shadow for depth */
+  --ifm-global-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #00d9ff; /* Cyan accent */
+  --ifm-color-primary-dark: #00c0e0;
+  --ifm-color-primary-darker: #00a7c2;
+  --ifm-color-primary-darkest: #008ea5;
+  --ifm-color-primary-light: #1addff;
+  --ifm-color-primary-lighter: #34e1ff;
+  --ifm-color-primary-lightest: #4ee5ff;
+
+  /* Secondary purple accent */
+  --ifm-color-secondary: #7c3aed;
+  --ifm-color-secondary-dark: #6d2bd0;
+  --ifm-color-secondary-darker: #5e25b8;
+  --ifm-color-secondary-darkest: #4f1e9b;
+  --ifm-color-secondary-light: #8b5cf6;
+  --ifm-color-secondary-lighter: #a57df0;
+  --ifm-color-secondary-lightest: #c0a0ea;
+
+  /* Success and warning colors */
+  --ifm-color-success: #10b981; /* Green */
+  --ifm-color-warning: #f59e0b; /* Amber */
+
+  /* Dark theme background colors */
+  --ifm-color-background: #0a0e27; /* Primary dark background */
+  --ifm-color-background-secondary: #141b2d; /* Secondary dark background */
+  --ifm-color-card-background: rgba(255, 255, 255, 0.05); /* Card background */
+
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Additional custom styles for the textbook */
+.textbook-container {
+  background: linear-gradient(135deg, #0a0e27 0%, #141b2d 100%);
+  min-height: 100vh;
+}
+
+.textbook-card {
+  background: var(--ifm-color-card-background);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient backgrounds for hero sections */
+.hero-gradient {
+  background: linear-gradient(135deg, #00d9ff 0%, #7c3aed 100%);
+}
+
+/* Custom button styles */
+.button--primary {
+  background: linear-gradient(135deg, #00d9ff 0%, #7c3aed 100%);
+  border: none;
+}
+
+.button--primary:hover {
+  background: linear-gradient(135deg, #1addff 0%, #8b5cf6 100%);
+}
+
+/* Code block enhancements */
+.code-block {
+  position: relative;
+  border-radius: var(--ifm-code-border-radius);
+}
+
+.code-block .copy-button {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: var(--ifm-global-radius);
+}
+
+/* Progress bar styling */
+.progress-bar {
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #e5e7eb;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00d9ff 0%, #7c3aed 100%);
+  transition: width 0.3s ease;
+}
+
+/* Modern Footer Styling */
+.footer {
+  background: #0a0e27;
+  color: white;
+  padding: 2rem 0 1.2rem;
+  margin-top: auto;
+  position: relative;
+  border-top: 1px solid rgba(0, 217, 255, 0.1);
+}
+
+.footer__title {
+  color: #00d9ff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+  text-align: center;
+}
+
+.footer__title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, #00d9ff, #7c3aed);
+  border-radius: 2px;
+}
+
+.footer__items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.footer__item {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.footer__item:hover {
+  color: #00d9ff;
+  background: rgba(0, 217, 255, 0.1);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.footer__bottom {
+  margin-top: 1.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.footer__copyright {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  margin-bottom: 0.8rem;
+  line-height: 1.5;
+}
+
+.footer__copyright a {
+  color: #00d9ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer__copyright a:hover {
+  text-decoration: underline;
+}
+
+/* Footer Links Styling - Centered layout */
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+  padding: 0 1rem;
+}
+
+/* Social Media Links in Footer */
+.footer__social {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 0.6rem;
+  justify-content: center;
+}
+
+.footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 217, 255, 0.1);
+  color: #00d9ff;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border: 1px solid rgba(0, 217, 255, 0.2);
+}
+
+.footer__social a:hover {
+  background: linear-gradient(135deg, #00d9ff, #7c3aed);
+  color: white;
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 217, 255, 0.3);
+}
+
+/* Responsive Footer */
+@media (max-width: 996px) {
+  .footer {
+    padding: 1.8rem 0 1rem;
+  }
+
+  .footer__links {
+    gap: 1rem;
+    padding: 0 0.5rem;
+  }
+
+  .footer__items {
+    gap: 1rem;
+  }
+
+  .footer__social a {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer__items {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .footer__social {
+    gap: 0.8rem;
+  }
+}

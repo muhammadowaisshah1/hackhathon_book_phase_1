@@ -25,24 +25,24 @@ description: "Task list template for feature implementation"
 - **Mobile**: `api/src/`, `ios/src/` or `android/src/`
 - Paths shown below assume single project - adjust based on plan.md structure
 
-<!-- 
+/*
   ============================================================================
   IMPORTANT: The tasks below are SAMPLE TASKS for illustration purposes only.
-  
+
   The /sp.tasks command MUST replace these with actual tasks based on:
   - User stories from spec.md (with their priorities P1, P2, P3...)
   - Feature requirements from plan.md
   - Entities from data-model.md
   - Endpoints from contracts/
-  
+
   Tasks MUST be organized by user story so each story can be:
   - Implemented independently
   - Tested independently
   - Delivered as an MVP increment
-  
+
   DO NOT keep these sample tasks in the generated tasks.md file.
   ============================================================================
--->
+*/
 
 ## Phase 1: Setup (Shared Infrastructure)
 
@@ -146,7 +146,24 @@ Examples of foundational tasks (adjust based on your project):
 
 ---
 
-## Phase N: Polish & Cross-Cutting Concerns
+## Phase N: Constitution Compliance & Quality Assurance
+
+**Purpose**: Ensuring all work meets constitutional requirements
+
+- [ ] TXXX [P] Verify all technical claims are verified against official documentation (Technical Accuracy)
+- [ ] TXXX [P] Ensure content is accessible to students with basic AI knowledge (Educational Clarity)
+- [ ] TXXX [P] Validate all concepts connect to ROS 2, Gazebo, NVIDIA Isaac implementations (Hands-on Practicality)
+- [ ] TXXX [P] Confirm content follows structured path from beginner to advanced (Progressive Complexity)
+- [ ] TXXX [P] Verify all code examples are copy-paste executable
+- [ ] TXXX [P] Check content targets Flesch-Kincaid grade 11-13 (technical but accessible)
+- [ ] TXXX [P] Ensure all citations follow IEEE format
+- [ ] TXXX [P] Validate content adheres to 200-300 page length requirement
+- [ ] TXXX [P] Confirm minimum 13 chapters covering 13-week course structure
+- [ ] TXXX [P] Verify code examples are Python-based and ROS 2 Humble compatible
+
+---
+
+## Phase N+1: Polish & Cross-Cutting Concerns
 
 **Purpose**: Improvements that affect multiple user stories
 
@@ -168,7 +185,8 @@ Examples of foundational tasks (adjust based on your project):
 - **User Stories (Phase 3+)**: All depend on Foundational phase completion
   - User stories can then proceed in parallel (if staffed)
   - Or sequentially in priority order (P1 → P2 → P3)
-- **Polish (Final Phase)**: Depends on all desired user stories being complete
+- **Constitution Compliance (Phase N)**: Depends on all desired user stories being complete
+- **Polish (Final Phase)**: Depends on all desired user stories and compliance checks being complete
 
 ### User Story Dependencies
 
@@ -192,6 +210,7 @@ Examples of foundational tasks (adjust based on your project):
 - All tests for a user story marked [P] can run in parallel
 - Models within a story marked [P] can run in parallel
 - Different user stories can be worked on in parallel by different team members
+- Constitution compliance tasks can run in parallel (Phase N)
 
 ---
 
@@ -249,3 +268,4 @@ With multiple developers:
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
+- All work must comply with constitutional requirements before final delivery

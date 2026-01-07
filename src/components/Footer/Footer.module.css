@@ -1,0 +1,81 @@
+.footer {
+  padding: 4rem 0 2rem;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: #e5e7eb;
+}
+
+/* BRAND */
+.brandRow {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.logo {
+  height: 48px;
+  margin-bottom: 1rem;
+}
+
+.tagline {
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  color: #94a3b8;
+}
+
+/* LINKS */
+.columnTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.linkList li {
+  margin-bottom: 0.5rem;
+}
+
+.linkList a {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.linkList a:hover {
+  color: #38bdf8;
+}
+
+/* BOTTOM */
+.bottomBar {
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+  padding-top: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* 🔹 SOCIAL ICONS */
+.socialIcons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 1rem;
+}
+
+.socialIcons a {
+  color: #94a3b8;
+  font-size: 22px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.socialIcons a:hover {
+  color: #38bdf8;
+  transform: translateY(-2px);
+}

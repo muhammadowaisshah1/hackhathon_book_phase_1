@@ -1,0 +1,176 @@
+# RAG Chatbot API Contract
+
+## Overview
+This document describes the API contract for the Retrieval-Augmented Generation (RAG) chatbot that will be integrated with the Physical AI & Humanoid Robotics textbook.
+
+## Base URL
+`https://api.physical-ai-textbook.com/v1`
+
+## Authentication
+All API requests require an API key in the header:
+```
+Authorization: Bearer {API_KEY}
+```
+
+## Endpoints
+
+### 1. Query Textbook Content
+**Endpoint**: `POST /chat/query`
+
+**Description**: Submit a question about the textbook content and receive an AI-generated response based on the textbook knowledge.
+
+**Request**:
+```json
+{
+  "query": "string (the question about textbook content)",
+  "context": {
+    "chapter_id": "string (optional, limit search to specific chapter)",
+    "max_tokens": "integer (optional, default: 1000)",
+    "temperature": "float (optional, default: 0.7)"
+  }
+}
+```
+
+**Response**:
+```json
+{
+  "id": "string (unique identifier for the query)",
+  "query": "string (the original question)",
+  "response": "string (AI-generated response based on textbook content)",
+  "sources": [
+    {
+      "chapter_id": "string",
+      "chapter_title": "string",
+      "section": "string",
+      "relevance_score": "float (0-1)"
+    }
+  ],
+  "timestamp": "string (ISO 8601 format)",
+  "model_used": "string (name of the model used)"
+}
+```
+
+**Error Responses**:
+- `400 Bad Request`: Invalid request format
+- `401 Unauthorized`: Invalid or missing API key
+- `429 Too Many Requests`: Rate limit exceeded
+- `500 Internal Server Error`: Server error
+
+### 2. Get Chat History
+**Endpoint**: `GET /chat/history/{user_id}`
+
+**Description**: Retrieve the chat history for a specific user.
+
+**Path Parameters**:
+- `user_id`: string (the user's unique identifier)
+
+**Query Parameters**:
+- `limit`: integer (optional, default: 20, max: 100)
+- `offset`: integer (optional, default: 0)
+
+**Response**:
+```json
+{
+  "user_id": "string",
+  "history": [
+    {
+      "id": "string",
+      "query": "string",
+      "response": "string",
+      "timestamp": "string (ISO 8601 format)",
+      "sources": [
+        {
+          "chapter_id": "string",
+          "chapter_title": "string",
+          "section": "string",
+          "relevance_score": "float (0-1)"
+        }
+      ]
+    }
+  ],
+  "total_count": "integer"
+}
+```
+
+### 3. Submit Feedback
+**Endpoint**: `POST /chat/feedback`
+
+**Description**: Submit feedback on the quality of a response.
+
+**Request**:
+```json
+{
+  "query_id": "string (the ID of the query being rated)",
+  "rating": "integer (1-5 star rating)",
+  "feedback_text": "string (optional, additional feedback)",
+  "is_accurate": "boolean (whether the response was accurate)",
+  "is_helpful": "boolean (whether the response was helpful)"
+}
+```
+
+**Response**:
+```json
+{
+  "status": "string (success or error)",
+  "message": "string (description of the result)"
+}
+```
+
+### 4. Health Check
+**Endpoint**: `GET /health`
+
+**Description**: Check the health status of the API.
+
+**Response**:
+```json
+{
+  "status": "string (healthy or unhealthy)",
+  "timestamp": "string (ISO 8601 format)",
+  "version": "string (API version)",
+  "dependencies": {
+    "vector_db": "string (status of vector database connection)",
+    "llm": "string (status of language model connection)"
+  }
+}
+```
+
+## Rate Limits
+- Unauthenticated requests: 10 requests per hour
+- Authenticated requests: 1000 requests per hour
+- Burst limit: 10 requests per minute
+
+## Data Models
+
+### Query Context
+```json
+{
+  "chapter_id": "string (optional)",
+  "max_tokens": "integer (optional, default: 1000)",
+  "temperature": "float (optional, default: 0.7)"
+}
+```
+
+### Source Reference
+```json
+{
+  "chapter_id": "string",
+  "chapter_title": "string",
+  "section": "string",
+  "relevance_score": "float (0-1)"
+}
+```
+
+## Error Format
+All error responses follow this format:
+```json
+{
+  "error": {
+    "code": "string (error code)",
+    "message": "string (human-readable error message)",
+    "details": "object (optional, additional error details)"
+  }
+}
+```
+
+## Versioning
+This API follows semantic versioning. Breaking changes will result in a major version increment.

@@ -1,0 +1,121 @@
+.testimonials {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #0a0e27 0%, #141b2d 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonials::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #00d9ff, #7c3aed, #00d9ff);
+  background-size: 200% 200%;
+  animation: gradient 3s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.testimonialsTitle {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  color: white;
+  background: linear-gradient(90deg, #00d9ff, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.testimonialsSubtitle {
+  font-size: 1.2rem;
+  text-align: center;
+  color: #cbd5e1;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+.testimonialCard {
+  padding: 1rem;
+}
+
+.testimonialContent {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--ifm-global-radius);
+  padding: 2rem;
+  height: 100%;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quote {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.quote::before {
+  content: """;
+  position: absolute;
+  left: -0.2rem;
+  top: -0.8rem;
+  font-size: 3rem;
+  color: rgba(0, 217, 255, 0.2);
+  font-family: Georgia, serif;
+}
+
+.authorInfo {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1rem;
+}
+
+.authorName {
+  color: #00d9ff;
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+}
+
+.authorRole {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+@media (max-width: 996px) {
+  .testimonials {
+    padding: 3rem 0;
+  }
+
+  .testimonialsTitle {
+    font-size: 2rem;
+  }
+
+  .testimonialCard {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonials {
+    padding: 2rem 0;
+  }
+
+  .testimonialsTitle {
+    font-size: 1.8rem;
+  }
+
+  .quote {
+    font-size: 1rem;
+  }
+}

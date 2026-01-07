@@ -1,0 +1,311 @@
+# API Contract: Textbook Interactive Features
+
+## Base URL
+`https://textbook.example.com/api/v1`
+
+## Authentication
+No authentication required for textbook content. Progress tracking uses anonymous client-side storage.
+
+## Endpoints
+
+### Chapter Management
+
+#### GET /chapters
+Retrieve list of all chapters with basic information
+
+**Response:**
+```json
+{
+  "chapters": [
+    {
+      "id": "chapter-2",
+      "title": "ROS 2 Architecture & Core Concepts",
+      "module": "ros2",
+      "order": 2,
+      "status": "complete",
+      "wordCount": 2850,
+      "hasCodeExamples": true,
+      "hasExercises": true
+    }
+  ]
+}
+```
+
+**Status Codes:**
+- 200: Success
+- 500: Server error
+
+#### GET /chapters/{id}
+Retrieve a specific chapter with full content
+
+**Path Parameters:**
+- id: Chapter identifier (e.g., "chapter-2")
+
+**Response:**
+```json
+{
+  "id": "chapter-2",
+  "title": "ROS 2 Architecture & Core Concepts",
+  "module": "ros2",
+  "order": 2,
+  "content": "# Chapter 2: ROS 2 Architecture\n\n## Overview\n...",
+  "codeExamples": [
+    {
+      "id": "example-2-1",
+      "title": "Simple Publisher",
+      "language": "python",
+      "code": "import rclpy\nfrom std_msgs.msg import String\n...",
+      "description": "Basic publisher node example"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "diagram-2-1",
+      "title": "ROS 2 Architecture",
+      "description": "Overview of ROS 2 architecture components",
+      "filePath": "/static/img/ros2-architecture.png",
+      "altText": "ROS 2 architecture diagram showing nodes, topics, services, and actions"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "exercise-2-1",
+      "title": "Create a Custom Message",
+      "description": "Create a custom message type and use it in a publisher-subscriber pair",
+      "difficulty": "intermediate",
+      "expectedOutcome": "Working publisher and subscriber using custom message"
+    }
+  ],
+  "summary": "Key takeaways from this chapter...",
+  "furtherReading": [
+    "https://docs.ros.org/en/humble/",
+    "Official ROS 2 documentation"
+  ]
+}
+```
+
+**Status Codes:**
+- 200: Success
+- 404: Chapter not found
+- 500: Server error
+
+### Progress Tracking
+
+#### GET /progress/{userId}
+Retrieve user's progress across chapters
+
+**Path Parameters:**
+- userId: Anonymous identifier (stored in localStorage)
+
+**Response:**
+```json
+{
+  "userId": "abc123xyz",
+  "overallProgress": 25.5,
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "isCompleted": true,
+      "completionDate": "2023-10-15T10:30:00Z",
+      "bookmarks": [
+        {
+          "id": "bookmark-1",
+          "section": "Setting up ROS 2",
+          "note": "Important installation steps"
+        }
+      ],
+      "notes": [
+        {
+          "id": "note-1",
+          "content": "Remember to source setup.bash after each terminal session",
+          "createdAt": "2023-10-15T11:00:00Z",
+          "updatedAt": "2023-10-15T11:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-2",
+      "isCompleted": false,
+      "bookmarks": [],
+      "notes": []
+    }
+  ]
+}
+```
+
+**Status Codes:**
+- 200: Success
+- 404: User not found
+- 500: Server error
+
+#### POST /progress/{userId}/chapters/{chapterId}/complete
+Mark a chapter as completed
+
+**Path Parameters:**
+- userId: Anonymous identifier
+- chapterId: Chapter identifier
+
+**Request Body:**
+```json
+{}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Chapter marked as completed",
+  "newOverallProgress": 30.2
+}
+```
+
+**Status Codes:**
+- 200: Success
+- 400: Invalid request
+- 404: User or chapter not found
+- 500: Server error
+
+#### POST /progress/{userId}/bookmarks
+Create a bookmark for a chapter section
+
+**Path Parameters:**
+- userId: Anonymous identifier
+
+**Request Body:**
+```json
+{
+  "chapterId": "chapter-5",
+  "section": "Physics Engine Configuration",
+  "note": "Critical for simulation accuracy"
+}
+```
+
+**Response:**
+```json
+{
+  "id": "bookmark-456",
+  "chapterId": "chapter-5",
+  "section": "Physics Engine Configuration",
+  "note": "Critical for simulation accuracy",
+  "createdAt": "2023-10-16T14:20:00Z"
+}
+```
+
+**Status Codes:**
+- 200: Success
+- 400: Invalid request
+- 404: User or chapter not found
+- 500: Server error
+
+#### PUT /progress/{userId}/bookmarks/{bookmarkId}
+Update an existing bookmark
+
+**Path Parameters:**
+- userId: Anonymous identifier
+- bookmarkId: Bookmark identifier
+
+**Request Body:**
+```json
+{
+  "note": "Critical for simulation accuracy - review before testing"
+}
+```
+
+**Response:**
+```json
+{
+  "id": "bookmark-456",
+  "chapterId": "chapter-5",
+  "section": "Physics Engine Configuration",
+  "note": "Critical for simulation accuracy - review before testing",
+  "createdAt": "2023-10-16T14:20:00Z",
+  "updatedAt": "2023-10-16T15:30:00Z"
+}
+```
+
+**Status Codes:**
+- 200: Success
+- 400: Invalid request
+- 404: User or bookmark not found
+- 500: Server error
+
+#### DELETE /progress/{userId}/bookmarks/{bookmarkId}
+Delete a bookmark
+
+**Path Parameters:**
+- userId: Anonymous identifier
+- bookmarkId: Bookmark identifier
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Bookmark deleted successfully"
+}
+```
+
+**Status Codes:**
+- 200: Success
+- 404: User or bookmark not found
+- 500: Server error
+
+### Search
+
+#### GET /search
+Search across all textbook content
+
+**Query Parameters:**
+- q: Search query string
+- filter: Optional filter (chapter, topic, code-example)
+- limit: Maximum number of results (default 10, max 50)
+
+**Response:**
+```json
+{
+  "query": "navigation",
+  "results": [
+    {
+      "type": "chapter",
+      "id": "chapter-9",
+      "title": "Navigation & Path Planning with Nav2",
+      "preview": "In this chapter we explore the Nav2 stack for robot navigation...",
+      "relevance": 0.95
+    },
+    {
+      "type": "code-example",
+      "id": "example-9-3",
+      "title": "Path Planner Implementation",
+      "chapterId": "chapter-9",
+      "chapterTitle": "Navigation & Path Planning with Nav2",
+      "preview": "def plan_path(start, goal):\n    # Implementation of path planning algorithm...",
+      "relevance": 0.87
+    }
+  ],
+  "totalResults": 42
+}
+```
+
+**Status Codes:**
+- 200: Success
+- 400: Invalid query
+- 500: Server error
+
+## Error Format
+
+All error responses follow this format:
+
+```json
+{
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human-readable error message",
+    "details": "Optional additional details"
+  }
+}
+```
+
+## Rate Limiting
+
+- Anonymous users: 100 requests per hour per IP
+- All endpoints subject to rate limiting
+- Exceeded requests return 429 status code

@@ -1,0 +1,8 @@
+{
+  // This file is not used in this project, but Docusaurus requires it to exist
+  // This is because Docusaurus uses TypeScript for type checking
+  "extends": "@docusaurus/tsconfig",
+  "compilerOptions": {
+    "baseUrl": "."
+  }
+}
